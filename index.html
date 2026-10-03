@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SEE•N Governed Multi-Ledger Validator</title>
+  <style>
+    :root {
+      --bg:#07101f;
+      --panel:#0e1a2d;
+      --panel-2:#111f35;
+      --surface:#081321;
+      --line:#2b3a50;
+      --text:#eef4fb;
+      --muted:#9dadc3;
+      --amber:#f3b43f;
+      --blue:#6aa9ff;
+      --green:#46d59a;
+      --rose:#ff6b82;
+      --radius:18px;
+      --shadow:0 12px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#07101f 0%,#050b15 100%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:inherit}
+    button{font:inherit}
+    .wrap{max-width:1440px;margin:auto;padding:18px}
+    .topbar,.card,.lane,.guard,.action{box-shadow:var(--shadow)}
+    .topbar{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .brand{display:flex;gap:12px;align-items:center}.mark{width:46px;height:46px;border-radius:14px;border:2px solid rgba(243,180,63,.45);display:grid;place-items:center;background:#101b2c;color:var(--amber);font-weight:900}
+    h1{font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;margin:0}.sub{color:var(--muted);font-size:.82rem;margin:.25rem 0 0}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--surface);padding:9px 12px;border-radius:999px;font:700 .74rem ui-monospace,SFMono-Regular,Menlo,monospace;min-height:42px;display:flex;align-items:center}
+    .directive{margin:14px 0;background:linear-gradient(90deg,#0e1a2d,rgba(243,180,63,.11));border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:16px;padding:14px 16px;color:#ced8e6}
+    .directive strong{color:var(--amber)}
+    .lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.lane{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:78px;display:flex;justify-content:space-between;gap:12px;align-items:center}.lane b{font:800 .8rem ui-monospace,monospace;letter-spacing:.04em}.status{padding:7px 10px;border-radius:999px;border:1px solid var(--line);font:700 .68rem ui-monospace,monospace;white-space:nowrap}.a{color:var(--amber)}.b{color:var(--blue)}.c{color:var(--green)}
+    .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,.85fr);gap:16px;align-items:start}
+    .stack{display:grid;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.card-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.card-head h2{font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;margin:0}.body{padding:14px;display:grid;gap:11px}.entry{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}.entry.feature{border:2px solid rgba(70,213,154,.32)}.entry-top{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:7px}.label{font:800 .74rem ui-monospace,monospace}.source{color:var(--muted);font:600 .68rem ui-monospace,monospace}.entry p{margin:.3rem 0;color:#cbd6e5;font-size:.9rem}.meta{margin-top:9px;background:#0c1728;border:1px solid #26354a;border-radius:10px;padding:10px;color:var(--muted);font:600 .75rem ui-monospace,monospace}.badge{display:inline-flex;align-items:center;min-height:34px;padding:6px 9px;border-radius:9px;border:1px solid currentColor;font:800 .68rem ui-monospace,monospace}.conflict{color:var(--rose);background:rgba(255,107,130,.08)}
+    .guard{background:var(--panel);border:1px solid rgba(255,107,130,.28);border-left:5px solid var(--rose);border-radius:16px;padding:15px}.guard h3{color:var(--rose);font:900 .78rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;margin:0 0 8px}.guard p{color:#cbd6e5;margin:0;font-size:.88rem}
+    .node{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}.node .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.node p{margin:.5rem 0 0;color:#d1dbea;font-size:.88rem}
+    .action{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.action button{width:100%;min-height:56px;text-align:left;background:var(--surface);border:1px solid #34465f;color:var(--green);border-radius:14px;padding:13px 15px;font-weight:850;cursor:pointer}.action button:hover,.action button:focus-visible{outline:3px solid rgba(70,213,154,.35);outline-offset:2px;border-color:var(--green)}.action small{display:block;color:var(--muted);font-weight:600;margin-top:4px}.audit{margin-top:10px;border:1px solid var(--line);background:#07101d;color:var(--muted);border-radius:11px;padding:10px;font:700 .72rem ui-monospace,monospace}
+    .checklist{display:none;margin-top:10px;padding-left:20px;color:#d6dfeb}.checklist.open{display:block}.checklist li{margin:7px 0}
+    footer{color:#72839a;text-align:center;font:650 .72rem ui-monospace,monospace;padding:20px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.lanes{grid-template-columns:1fr}.wrap{padding:10px}.topbar{border-radius:16px}.lane{min-height:72px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand"><div class="mark" aria-hidden="true">✓</div><div><h1>SEE•N Governed Multi-Ledger Validator</h1><p class="sub">Evidence-state workspace • tactile-first • reality before interpretation</p></div></div>
+      <div class="chips" aria-label="Workspace state"><span class="chip">Audit State: Reality First</span><span class="chip">Stewardship: Active</span></div>
+    </header>
+
+    <section class="directive" aria-label="Core directive"><strong>DIRECTIVE:</strong> Geography is a filter, not a proof. Physical proximity, shared boundaries, and documented actions must be verified before any lineage or parcel merge.</section>
+
+    <nav class="lanes" aria-label="Geographic evidence lanes">
+      <div class="lane"><b>LANE A: Madison Parish</b><span class="status a">Isolated Sector</span></div>
+      <div class="lane"><b>LANE B: Vernon Parish</b><span class="status b">T1N–R9W</span></div>
+      <div class="lane"><b>LANE C: Sabine Parish</b><span class="status c">T9N–R11W • Sec. 34</span></div>
+    </nav>
+
+    <div class="grid">
+      <section class="stack">
+        <article class="card">
+          <div class="card-head"><h2>Ledger 01 — Historical Ledger</h2><span class="badge c">Locked Facts</span></div>
+          <div class="body">
+            <section class="entry feature">
+              <div class="entry-top"><span class="label c">ENTRY #005 — Lane C • Sabine Core Land</span><span class="source">Cash Entry Record</span></div>
+              <p><strong>William D. Stephens</strong> (1792–1859) completed a cash sale entry for <strong>79.86 acres</strong> on <strong>April 1, 1843</strong>, under Natchitoches land-office jurisdiction.</p>
+              <div class="meta">Claimed location: Sec. 34, T9N–R11W • STATUS: Candidate / hypothesis grid pending legal-description verification</div>
+            </section>
+            <section class="entry">
+              <div class="entry-top"><span class="label c">ENTRY #006 — Lane C • Sabine Household</span><span class="source">1900 Census</span></div>
+              <p><strong>Peter Johnson</strong> was enumerated in the Manuel + Margaret Johnson household in Negreet, Sabine Parish.</p>
+            </section>
+            <section class="entry">
+              <div class="entry-top"><span class="label a">ENTRY #001 — Lane A • Madison Core</span><span class="badge conflict">Conflicting Birth Evidence</span></div>
+              <p><strong>William Stephens</strong> and <strong>Mollie</strong> married circa 1897; parents of Raymond (b. 1898) and Frank (b. 1900).</p>
+              <div class="meta">1900 census extraction: Feb 1871 (LA)<br>Later 1880/draft extraction: ~1873 / 18 Mar 1873<br><strong style="color:var(--rose)">STATUS: Conflicting evidence requiring reconciliation</strong></div>
+            </section>
+            <section class="entry">
+              <div class="entry-top"><span class="label b">ENTRY #003 — Lane B • Vernon Core</span><span class="source">BLM GLO / 1910 Census</span></div>
+              <p><strong>George T. Stephens</strong> (b. circa 1869, MS) patented the SW¼ of the SW¼ of Section 9, T1N–R9W on June 19, 1911, adjacent to Ellen M. Stephens' 1909 patent boundaries.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h2>Ledger 02 — Interpretive Ledger</h2><span class="badge" style="color:var(--blue)">Analysis Only</span></div>
+          <div class="body">
+            <section class="entry"><div class="entry-top"><span class="label c">ANALYSIS #004 — Lane C Spatial Axis</span><span class="source">Aliquot proximity audit</span></div><p>Evaluate possible geographic overlay between the 1843 Stephens acquisition and later Johnson-family occupancy inside T9N–R11W. This analysis does not authorize a parcel or family merge.</p></section>
+            <section class="entry"><div class="entry-top"><span class="label b">ANALYSIS #002 — Vernon Cadastral Cluster</span><span class="source">Plat-map proximity audit</span></div><p>Sequenced Section 9 land claims may indicate a community settlement pattern. Proximity remains interpretive until documentary relationships are established.</p></section>
+          </div>
+        </article>
+      </section>
+
+      <aside class="stack">
+        <article class="card">
+          <div class="card-head"><h2>Ledger 03 — Open Nodes</h2><span class="badge a">Proof Required</span></div>
+          <div class="body">
+            <section class="node"><div class="row"><strong>LANE C NODE</strong><span class="status a">Parcel verification</span></div><p>Does William D. Stephens's 79.86-acre legal description identify Sec. 34, T9N–R11W — and can Peter or Dan Johnson later be placed on that exact same aliquot?</p></section>
+            <section class="node"><div class="row"><strong>NODE A</strong><span class="status a">Primary record missing</span></div><p>Paternal parentage and pre-1897 geographic origin of the Madison Parish William Stephens.</p></section>
+            <section class="node"><div class="row"><strong>NODE B</strong><span class="status a">Record linkage gap</span></div><p>Specific legal or biological relationship of Judy Lacy to the Stephens/Lacey households.</p></section>
+          </div>
+        </article>
+
+        <section class="guard"><h3>Forbidden Shortcut Filter</h3><p><strong>VETOED:</strong> “Both lived in Negreet/Sabine, therefore same land/family.” Proximity does not establish parcel continuity or biological relationship.</p></section>
+
+        <section class="guard" style="border-color:rgba(243,180,63,.35);border-left-color:var(--amber)"><h3 style="color:var(--amber)">Anti-Merge Rule</h3><p>Madison Parish and Vernon Parish remain independent research sectors unless a record-based bridge is discovered and ratified.</p></section>
+
+        <section class="action">
+          <button id="auditButton" type="button" aria-expanded="false" aria-controls="auditChecklist">STAGE T9N–R11W / SEC. 34 AUDIT<small>Open the parcel-proof checklist. This button does not claim to query external databases.</small></button>
+          <ol id="auditChecklist" class="checklist">
+            <li>Obtain William D. Stephens's original 79.86-acre legal description.</li>
+            <li>Extract section, township, range, aliquot parts, acreage, and document/certificate number.</li>
+            <li>Place the tract on the original township plat or tract book.</li>
+            <li>Find later Peter/Dan Johnson evidence using deed, tax, succession, mortgage, agricultural schedule, road, or parcel descriptions.</li>
+            <li>Compare exact aliquot or documented subdivision before any continuity claim.</li>
+          </ol>
+          <div class="audit" id="auditState" role="status">Ready. No parcel continuity claim authorized.</div>
+        </section>
+      </aside>
+    </div>
+
+    <footer>SEE•N • Zero ownership • Stewardship active • Evidence before inference</footer>
+  </main>
+  <script>
+    const btn=document.getElementById('auditButton');
+    const list=document.getElementById('auditChecklist');
+    const state=document.getElementById('auditState');
+    btn.addEventListener('click',()=>{
+      const open=list.classList.toggle('open');
+      btn.setAttribute('aria-expanded',String(open));
+      state.textContent=open?'Audit checklist staged. Exact aliquot remains the next proof target.':'Ready. No parcel continuity claim authorized.';
+    });
+  </script>
+</body>
+</html>
